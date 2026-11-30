@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Painel da Independência</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#07111f;--bg2:#0b1b30;--card:#0f2440;--line:#1c3556;--fg:#eaf2fb;--mute:#8fa6c0;--teal:#19d3a2;--gold:#f2b84b;--red:#ff6b5e;--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px;min-height:100vh;background-image:radial-gradient(900px 420px at 85% -10%,rgba(25,211,162,.14),transparent 60%),radial-gradient(700px 380px at -10% 10%,rgba(242,184,75,.08),transparent 60%)}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15;text-wrap:balance}
+small{color:var(--mute);font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font:800 17px var(--head)}
+.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--teal),#0aa37c);display:grid;place-items:center;box-shadow:0 0 18px rgba(25,211,162,.45)}
+.brand i:after{content:"";width:10px;height:10px;border:solid #032a21;border-width:0 3px 3px 0;width:6px;height:11px;transform:translate(0,-1px) rotate(45deg)}
+.ctl{display:flex;gap:8px;align-items:center}
+select,input{font:500 16px var(--body);color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0;width:100%}
+select{width:auto;padding:8px 10px;font-size:14px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.langbar{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:3px}
+.langbar button{border:0;background:transparent;color:var(--mute);font:700 12px var(--body);letter-spacing:.08em;padding:6px 10px;border-radius:99px;cursor:pointer}
+.langbar button[aria-pressed=true]{background:var(--teal);color:#032a21}
+.view{animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.card h3{font-size:19px;margin-bottom:10px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.monthbar b{font:800 20px var(--head)}
+.monthbar button,.icon{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font-size:20px;cursor:pointer}
+.hero{background:linear-gradient(160deg,#10305a,var(--card));position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(25,211,162,.35),transparent 70%)}
+.big{font:800 clamp(34px,10vw,52px) var(--head);letter-spacing:-.02em;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.big.neg{color:var(--red)}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trio b{display:block;font:700 20px var(--head);font-variant-numeric:tabular-nums}
+.br{margin:14px 0}
+.bt{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.track{position:relative;height:14px;background:var(--bg2);border-radius:99px;margin:7px 0 4px;overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--teal);transition:width .9s cubic-bezier(.2,.8,.2,1),background .3s}
+.fill.warn{background:var(--gold)}.fill.bad{background:var(--red)}
+.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.7;border-radius:2px}
+.tip{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(25,211,162,.1);border:1px solid rgba(25,211,162,.3)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:14px;background:var(--teal);color:#032a21;font:800 15px var(--body);padding:13px 18px;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--teal);text-decoration:none;font:700 14px var(--body);padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);margin-top:6px}
+.back:hover{border-color:var(--teal)}
+.note,.disc{color:var(--mute);font-size:13px;margin:14px 2px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{border:0;border-radius:11px;background:transparent;color:var(--mute);font:700 14px var(--body);padding:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.f{display:grid;gap:5px;margin-bottom:12px}
+.f label{font-size:13px;color:var(--mute);font-weight:500}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .d{flex:1;min-width:0}.item .d b{display:block;overflow-wrap:anywhere}
+.item .a{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.a.in{color:var(--teal)}.a.out{color:var(--fg)}
+.x{border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer;width:36px;height:36px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:12px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--bg2);color:var(--mute);border-radius:99px;font:700 14px var(--body);padding:9px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);color:#032a21;border-color:var(--teal)}
+.res{font:800 clamp(30px,9vw,44px) var(--head);font-variant-numeric:tabular-nums;margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}.kv b{font-variant-numeric:tabular-nums}
+.wk{display:grid;grid-template-columns:54px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.wb{height:10px;border-radius:99px;background:var(--bg2);position:relative;overflow:hidden;margin:2px 0 10px}
+.wb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--teal);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.wb i.neg{background:var(--red)}
+.stack{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--bg2);margin:10px 0}
+.stack i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.warn-box{padding:12px 14px;border-radius:14px;background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.4);margin-top:10px}
+.goal .gh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.goal.done .fill{background:var(--gold)}
+.goal.done{box-shadow:0 0 0 1px var(--gold),0 0 30px rgba(242,184,75,.25)}
+.goal .add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,21,40,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.nav div{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{border:0;background:transparent;color:var(--mute);font:700 12px var(--body);padding:8px 2px;border-radius:12px;cursor:pointer;display:grid;gap:3px;justify-items:center}
+.nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{color:var(--teal);background:rgba(25,211,162,.1)}
+.pop{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head><body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i></i><span>Código da Independência</span></div>
+  <div class="ctl">
+    <select id="cur" aria-label="Moeda"><option>€</option><option>R$</option><option>Kz</option><option>$</option></select>
+    <div class="langbar" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<a class="back" id="backTop" href="#" target="_blank" rel="noopener"><span aria-hidden="true">←</span><span data-t="back"></span></a>
+<main>
+<section id="v-home" class="view">
+  <div class="monthbar"><button id="mPrev" aria-label="‹">‹</button><b id="mLbl"></b><button id="mNext" aria-label="›">›</button></div>
+  <div class="card hero"><small data-t="hLeft"></small><div class="big" id="vLeft">0</div>
+    <div class="trio"><div><small data-t="hIn"></small><b id="vIn">0</b></div><div><small data-t="hOut"></small><b id="vOut">0</b></div></div></div>
+  <div class="card"><h3 data-t="hSplit"></h3><div id="bars"></div><p class="tip" id="tip"></p></div>
+  <div class="row"><button class="btn" id="copy"></button><button class="btn ghost" id="reset"></button></div>
+  <div class="card" style="text-align:center"><p style="margin:0 0 12px" data-t="backP"></p><a class="btn" id="backBot" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none" data-t="back"></a></div>
+  <p class="note" data-t="priv"></p>
+</section>
+
+<section id="v-log" class="view" hidden>
+  <div class="card"><h3 data-t="lAddH"></h3>
+    <div class="seg"><button id="tIn" aria-pressed="true" data-t="lIn"></button><button id="tOut" aria-pressed="false" data-t="lOut"></button></div>
+    <div class="f" id="catBox" hidden><label for="lCat" data-t="lCat"></label><select id="lCat" style="width:100%"><option value="need"></option><option value="want"></option><option value="save"></option></select></div>
+    <div class="g2"><div class="f"><label for="lAmt" data-t="lAmt"></label><input id="lAmt" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    <div class="f"><label for="lDate" data-t="lDate"></label><input id="lDate" type="date"></div></div>
+    <div class="f"><label for="lNote" data-t="lNote"></label><input id="lNote" maxlength="60" autocomplete="off"></div>
+    <button class="btn" id="lBtn" data-t="lBtn"></button>
+  </div>
+  <div class="card"><h3 data-t="lList"></h3><div id="list"></div></div>
+</section>
+
+<section id="v-tools" class="view" hidden>
+  <div class="tabs" role="tablist" id="ttabs">
+    <button role="tab" data-p="bud" aria-selected="true" data-t="tBud"></button>
+    <button role="tab" data-p="hour" aria-selected="false" data-t="tHour"></button>
+    <button role="tab" data-p="cash" aria-selected="false" data-t="tCash"></button>
+    <button role="tab" data-p="sep" aria-selected="false" data-t="tSep"></button>
+  </div>
+
+  <div class="card" id="p-bud"><h3 data-t="bH"></h3><p class="note" style="margin-top:0" data-t="bP"></p>
+    <div class="f"><label for="bInc" data-t="bInc"></label><input id="bInc" inputmode="decimal" autocomplete="off"></div>
+    <div id="bBars"></div></div>
+
+  <div class="card" id="p-hour" hidden><h3 data-t="hH"></h3><p class="note" style="margin-top:0" data-t="hP"></p>
+    <div class="g2"><div class="f"><label for="hCf" data-t="hCf"></label><input id="hCf" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label for="hSd" data-t="hSd"></label><input id="hSd" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label for="hHp" data-t="hHp"></label><input id="hHp" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label for="hBuf" data-t="hBuf"></label><input id="hBuf" inputmode="decimal" autocomplete="off"></div></div>
+    <small data-t="hMin"></small><div class="res" id="hRes">0</div>
+    <div class="kv"><span data-t="hWith"></span><b id="hWith"></b></div>
+    <div class="f" style="margin-top:12px"><label for="hHrs" data-t="hHrs"></label><input id="hHrs" inputmode="decimal" autocomplete="off"></div>
+    <div class="kv"><span data-t="hPrice"></span><b id="hPrice"></b></div></div>
+
+  <div class="card" id="p-cash" hidden><h3 data-t="cH"></h3><p class="note" style="margin-top:0" data-t="cP"></p>
+    <div class="f"><label for="cSt" data-t="cSt"></label><input id="cSt" inputmode="decimal" autocomplete="off"></div>
+    <div id="weeks"></div><div id="cMsg"></div></div>
+
+  <div class="card" id="p-sep" hidden><h3 data-t="sH"></h3><p class="note" style="margin-top:0" data-t="sP"></p>
+    <div class="g2"><div class="f"><label for="sRev" data-t="sRev"></label><input id="sRev" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label for="sCost" data-t="sCost"></label><input id="sCost" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label for="sSal" data-t="sSal"></label><input id="sSal" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label for="sTax" data-t="sTax"></label><input id="sTax" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="stack" id="sStack"><i style="background:var(--red)"></i><i style="background:var(--mute)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i></div>
+    <div class="kv"><span><s style="color:var(--red);text-decoration:none">●</s> <span data-t="sLTax"></span></span><b id="sVTax"></b></div>
+    <div class="kv"><span><s style="color:var(--mute);text-decoration:none">●</s> <span data-t="sLCost"></span></span><b id="sVCost"></b></div>
+    <div class="kv"><span><s style="color:var(--gold);text-decoration:none">●</s> <span data-t="sLSal"></span></span><b id="sVSal"></b></div>
+    <div class="kv"><span><s style="color:var(--teal);text-decoration:none">●</s> <span data-t="sLKeep"></span></span><b id="sVKeep"></b></div>
+    <div id="sMsg"></div></div>
+  <p class="disc" data-t="disc"></p>
+</section>
+
+<section id="v-goals" class="view" hidden>
+  <div class="card"><h3 data-t="gH"></h3>
+    <div class="g2"><div class="f"><label for="gName" data-t="gName"></label><input id="gName" maxlength="40" autocomplete="off"></div>
+    <div class="f"><label for="gTgt" data-t="gTgt"></label><input id="gTgt" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="row" style="margin-top:0"><button class="btn" id="gBtn" data-t="gBtn"></button><button class="btn ghost" id="gEm" data-t="gEm"></button></div>
+    <small id="gHint" style="display:block;margin-top:8px"></small></div>
+  <div id="goals"></div>
+</section>
+</main>
+</div>
+
+<nav class="nav" aria-label="Menu"><div>
+  <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-t="nHome"></span></button>
+  <button data-v="log"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="nLog"></span></button>
+  <button data-v="tools"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nTools"></span></button>
+  <button data-v="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span data-t="nGoals"></span></button>
+</div></nav>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var KEY="ecdi_painel_v1";
+function ls(m,k,v){try{return m==="g"?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+var LOC={es:"es-ES",pt:"pt-PT",en:"en-US"};
+var T={
+es:{back:"Volver al libro",backP:"El libro explica el método paso a paso.",nHome:"Resumen",nLog:"Registro",nTools:"Herramientas",nGoals:"Metas",hLeft:"Te queda este mes",hIn:"Entradas",hOut:"Salidas",hSplit:"Tu mes frente a la regla 50/30/20",priv:"Tus números se guardan solo en este dispositivo. No se envía nada a ningún sitio.",
+ need:"Necesidades",want:"Deseos",save:"Ahorro",ofInc:"de tus ingresos",target:"meta",copy:"Copiar resumen",copied:"Copiado ✓",reset:"Borrar mis datos",resetQ:"Toca otra vez para confirmar",
+ tipNone:"Aún no hay movimientos este mes. Ve a Registro y anota tu primer ingreso: así empieza el método.",tipNeed:"Tus necesidades superan el 50%. Revisa primero los costes fijos antes de recortar deseos.",tipWant:"Tus deseos superan el 30%. Elige un gasto que puedas pausar este mes.",tipSave:"Todavía no llegas al 20% de ahorro. Aparta primero y gasta después, aunque sea poco.",tipOk:"Tu reparto está dentro de la regla. Mantén el ritmo y mira tus metas.",
+ lAddH:"Añadir movimiento",lIn:"Ingreso",lOut:"Gasto",lCat:"Categoría",lAmt:"Valor",lDate:"Fecha",lNote:"Nota (opcional)",lBtn:"Añadir",lList:"Movimientos del mes",lNone:"Sin movimientos.",del:"Borrar",lIncome:"Ingreso",
+ tBud:"Presupuesto",tHour:"Valor hora",tCash:"Flujo semanal",tSep:"Separar cuentas",
+ bH:"Presupuesto 50/30/20",bP:"Escribe tu ingreso mensual y mira cómo se reparte.",bInc:"Ingreso mensual",
+ hH:"Valor de tu hora",hP:"Costes más sueldo, divididos entre tus horas productivas.",hCf:"Costes fijos al mes",hSd:"Sueldo que quieres",hHp:"Horas productivas al mes",hBuf:"Margen de seguridad (%)",hMin:"Debes cobrar al menos / hora",hWith:"Con margen",hHrs:"Horas del proyecto",hPrice:"Precio del proyecto",
+ cH:"Flujo de caja semanal",cP:"Anota lo que esperas que entre y salga cada semana y mira si algún momento queda en rojo.",cSt:"Saldo al empezar el mes",wk:"Sem.",wIn:"Entra",wOut:"Sale",cBad:"Semana {n} en rojo: te faltarían {v}. Adelanta un cobro o aplaza un pago.",cOk:"Ninguna semana queda en rojo. Buen mapa.",
+ sH:"Separar cuentas",sP:"Lo personal por un lado y el negocio por otro. Mira cuánto queda realmente.",sRev:"Ventas del mes",sCost:"Costes del negocio",sSal:"Tu sueldo",sTax:"Reserva para impuestos (%)",sLTax:"Reserva de impuestos",sLCost:"Costes del negocio",sLSal:"Tu sueldo (cuenta personal)",sLKeep:"Se queda en el negocio",sBad:"El negocio no cubre ese sueldo: faltan {v}. Baja el sueldo o los costes, o sube las ventas.",sOk:"El negocio cubre tu sueldo y deja un colchón.",
+ disc:"Ejemplos ilustrativos, no son asesoramiento financiero. El porcentaje de impuestos es solo un ejemplo: consulta las normas de tu país.",
+ gH:"Nueva meta",gName:"Nombre",gTgt:"Valor objetivo",gBtn:"Crear meta",gEm:"Fondo de emergencia",gHint:"Sugerencia: 3 meses de necesidades ≈ {v}.",gHint0:"Sugerencia: 3 meses de necesidades. Anota gastos en Necesidades y te sugiero la cifra.",gPlus:"Sumar",gDone:"¡Meta cumplida!",gNone:"Aún no tienes metas.",gAmt:"Valor",
+ sumT:"Resumen de {m}",sumIn:"Entradas",sumOut:"Salidas",sumLeft:"Te queda"},
+pt:{back:"Voltar ao livro",backP:"O livro explica o método passo a passo.",nHome:"Resumo",nLog:"Registo",nTools:"Ferramentas",nGoals:"Metas",hLeft:"Sobra-te este mês",hIn:"Entradas",hOut:"Saídas",hSplit:"O teu mês face à regra 50/30/20",priv:"Os teus números ficam só neste aparelho. Nada é enviado para lado nenhum.",
+ need:"Necessidades",want:"Desejos",save:"Poupança",ofInc:"do teu rendimento",target:"meta",copy:"Copiar resumo",copied:"Copiado ✓",reset:"Apagar os meus dados",resetQ:"Toca outra vez para confirmar",
+ tipNone:"Ainda não há movimentos neste mês. Vai a Registo e anota o teu primeiro rendimento: é assim que o método começa.",tipNeed:"As tuas necessidades passam os 50%. Revê primeiro os custos fixos antes de cortar desejos.",tipWant:"Os teus desejos passam os 30%. Escolhe uma despesa que possas pausar este mês.",tipSave:"Ainda não chegas aos 20% de poupança. Põe de lado primeiro e gasta depois, mesmo que seja pouco.",tipOk:"A tua distribuição está dentro da regra. Mantém o ritmo e vê as tuas metas.",
+ lAddH:"Adicionar movimento",lIn:"Rendimento",lOut:"Despesa",lCat:"Categoria",lAmt:"Valor",lDate:"Data",lNote:"Nota (opcional)",lBtn:"Adicionar",lList:"Movimentos do mês",lNone:"Sem movimentos.",del:"Apagar",lIncome:"Rendimento",
+ tBud:"Orçamento",tHour:"Valor hora",tCash:"Fluxo semanal",tSep:"Separar contas",
+ bH:"Orçamento 50/30/20",bP:"Escreve o teu rendimento mensal e vê como se reparte.",bInc:"Rendimento mensal",
+ hH:"Valor da tua hora",hP:"Custos mais salário, divididos pelas tuas horas produtivas.",hCf:"Custos fixos por mês",hSd:"Salário que queres",hHp:"Horas produtivas por mês",hBuf:"Margem de segurança (%)",hMin:"Deves cobrar pelo menos / hora",hWith:"Com margem",hHrs:"Horas do projecto",hPrice:"Preço do projecto",
+ cH:"Fluxo de caixa semanal",cP:"Anota o que esperas que entre e saia em cada semana e vê se algum momento fica no vermelho.",cSt:"Saldo no início do mês",wk:"Sem.",wIn:"Entra",wOut:"Sai",cBad:"Semana {n} no vermelho: faltariam {v}. Adianta um recebimento ou adia um pagamento.",cOk:"Nenhuma semana fica no vermelho. Bom mapa.",
+ sH:"Separar contas",sP:"O pessoal de um lado e o negócio do outro. Vê quanto sobra mesmo.",sRev:"Vendas do mês",sCost:"Custos do negócio",sSal:"O teu salário",sTax:"Reserva para impostos (%)",sLTax:"Reserva de impostos",sLCost:"Custos do negócio",sLSal:"O teu salário (conta pessoal)",sLKeep:"Fica no negócio",sBad:"O negócio não cobre esse salário: faltam {v}. Baixa o salário ou os custos, ou sobe as vendas.",sOk:"O negócio cobre o teu salário e deixa uma folga.",
+ disc:"Exemplos ilustrativos, não são aconselhamento financeiro. A percentagem de impostos é só um exemplo: consulta as regras do teu país.",
+ gH:"Nova meta",gName:"Nome",gTgt:"Valor objectivo",gBtn:"Criar meta",gEm:"Fundo de emergência",gHint:"Sugestão: 3 meses de necessidades ≈ {v}.",gHint0:"Sugestão: 3 meses de necessidades. Regista despesas em Necessidades e sugiro-te o valor.",gPlus:"Somar",gDone:"Objectivo cumprido!",gNone:"Ainda não tens metas.",gAmt:"Valor",
+ sumT:"Resumo de {m}",sumIn:"Entradas",sumOut:"Saídas",sumLeft:"Sobra-te"},
+en:{back:"Back to the book",backP:"The book explains the method step by step.",nHome:"Overview",nLog:"Log",nTools:"Tools",nGoals:"Goals",hLeft:"Left this month",hIn:"Money in",hOut:"Money out",hSplit:"Your month vs the 50/30/20 rule",priv:"Your numbers stay on this device only. Nothing is sent anywhere.",
+ need:"Needs",want:"Wants",save:"Savings",ofInc:"of your income",target:"target",copy:"Copy summary",copied:"Copied ✓",reset:"Delete my data",resetQ:"Tap again to confirm",
+ tipNone:"No entries this month yet. Go to Log and add your first income: that is where the method starts.",tipNeed:"Your needs are above 50%. Review fixed costs first before cutting wants.",tipWant:"Your wants are above 30%. Pick one expense you can pause this month.",tipSave:"You are not at 20% savings yet. Set money aside first, spend after, even if it is small.",tipOk:"Your split is within the rule. Keep the pace and check your goals.",
+ lAddH:"Add an entry",lIn:"Income",lOut:"Expense",lCat:"Category",lAmt:"Amount",lDate:"Date",lNote:"Note (optional)",lBtn:"Add",lList:"This month's entries",lNone:"No entries.",del:"Delete",lIncome:"Income",
+ tBud:"Budget",tHour:"Hourly rate",tCash:"Weekly cash",tSep:"Separate accounts",
+ bH:"50/30/20 budget",bP:"Type your monthly income and see how it splits.",bInc:"Monthly income",
+ hH:"Your hourly rate",hP:"Costs plus salary, divided by your productive hours.",hCf:"Fixed costs per month",hSd:"Salary you want",hHp:"Productive hours per month",hBuf:"Safety margin (%)",hMin:"You should charge at least / hour",hWith:"With margin",hHrs:"Project hours",hPrice:"Project price",
+ cH:"Weekly cash flow",cP:"Enter what you expect to come in and go out each week and see if any moment turns red.",cSt:"Balance at the start of the month",wk:"Wk",wIn:"In",wOut:"Out",cBad:"Week {n} goes red: you would be short {v}. Bring a payment forward or delay one.",cOk:"No week goes red. Good map.",
+ sH:"Separate accounts",sP:"Personal on one side, business on the other. See what is really left.",sRev:"Sales this month",sCost:"Business costs",sSal:"Your salary",sTax:"Tax reserve (%)",sLTax:"Tax reserve",sLCost:"Business costs",sLSal:"Your salary (personal account)",sLKeep:"Stays in the business",sBad:"The business cannot cover that salary: short by {v}. Lower the salary or costs, or raise sales.",sOk:"The business covers your salary and leaves a cushion.",
+ disc:"Illustrative examples, not financial advice. The tax percentage is only an example: check the rules in your country.",
+ gH:"New goal",gName:"Name",gTgt:"Target amount",gBtn:"Create goal",gEm:"Emergency fund",gHint:"Suggestion: 3 months of needs ≈ {v}.",gHint0:"Suggestion: 3 months of needs. Log expenses under Needs and I will suggest the number.",gPlus:"Add",gDone:"Goal reached!",gNone:"No goals yet.",gAmt:"Amount",
+ sumT:"Summary for {m}",sumIn:"Money in",sumOut:"Money out",sumLeft:"Left"}
+};
+
+function ym(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
+function today(){var d=new Date();return ym(d)+"-"+("0"+d.getDate()).slice(-2)}
+function def(){return{lang:null,cur:null,month:ym(new Date()),entries:[],goals:[],bInc:1000,hCf:1200,hSd:2000,hHp:88,hBuf:15,hHrs:10,cSt:500,wk:[[400,300],[0,350],[600,200],[0,500]],sRev:3000,sCost:900,sSal:1500,sTax:15}}
+var S=def();
+try{var raw=ls("g",KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
+function save(){ls("s",KEY,JSON.stringify(S))}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){v=String(v==null?"":v).replace(/\s/g,"").replace(/[^\d.,-]/g,"");if(!v)return 0;
+ var c=v.lastIndexOf(","),p=v.lastIndexOf(".");
+ if(c>-1&&p>-1){var dec=c>p?",":".";v=dec==","?v.replace(/\./g,"").replace(",","."):v.replace(/,/g,"")}
+ else if(c>-1){var parts=v.split(",");v=(parts.length>2||parts[1].length===3)?v.replace(/,/g,""):v.replace(",",".")}
+ else if(p>-1){var q=v.split(".");v=(q.length>2||q[1].length===3)?v.replace(/\./g,""):v}
+ var n=parseFloat(v);return isFinite(n)?n:0}
+
+var lang="es";
+function region(){var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";var m=String(l).split("-")[1];m=m?m.toUpperCase():"";
+ if(!m){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande)$/.test(tz))m="BR";else if(tz==="Africa/Luanda")m="AO"}catch(e){}}return m}
+function detect(){var h=(location.hash||"").replace("#","").toLowerCase();if(T[h])return h;if(S.lang&&T[S.lang])return S.lang;
+ var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"es"]);
+ for(var i=0;i<l.length;i++){var c=String(l[i]).slice(0,2).toLowerCase();if(T[c])return c}return"es"}
+function defCur(){if(lang==="pt"){var r=region();return r==="AO"?"Kz":r==="BR"?"R$":"€"}return lang==="en"?"$":"€"}
+function cur(){return S.cur||defCur()}
+function money(n){var s=new Intl.NumberFormat(LOC[lang],{maximumFractionDigits:n%1&&Math.abs(n)<100?2:0}).format(n),c=cur();return(c==="$"||c==="R$")?c+" "+s:s+" "+c}
+function t(k){return(T[lang]&&T[lang][k])||T.es[k]||k}
+function tween(el,to,fmt){var from=el._v||0;el._v=to;if(RM||from===to){el.textContent=fmt(to);return}
+ var t0=performance.now(),d=600;(function f(now){var k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0);
+ setTimeout(function(){if(el._v===to)el.textContent=fmt(to)},750)}
+
+/* ---------- month data ---------- */
+function monthEntries(){return S.entries.filter(function(e){return e.d.slice(0,7)===S.month}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.id-a.id})}
+function totals(){var r={inn:0,need:0,want:0,save:0};monthEntries().forEach(function(e){if(e.t==="in")r.inn+=e.a;else r[e.c]+=e.a});r.out=r.need+r.want+r.save;return r}
+function monthLabel(){var p=S.month.split("-");return new Intl.DateTimeFormat(LOC[lang],{month:"long",year:"numeric"}).format(new Date(+p[0],+p[1]-1,1))}
+
+/* ---------- build bars once ---------- */
+function buildBars(box,ids){box.innerHTML=ids.map(function(id){return'<div class="br" data-k="'+id+'"><div class="bt"><span class="bl"></span><b class="bv"></b></div><div class="track"><i class="fill"></i><u class="mark" style="left:'+({need:50,want:30,save:20}[id])+'%"></u></div><small class="bs"></small></div>'}).join("")}
+buildBars($("#bars"),["need","want","save"]);buildBars($("#bBars"),["need","want","save"]);
+function setBar(box,k,amount,inc,mode){var el=box.querySelector('[data-k="'+k+'"]'),pct=inc>0?amount/inc*100:0,tg={need:50,want:30,save:20}[k];
+ el.querySelector(".bl").textContent=t(k);tween(el.querySelector(".bv"),amount,money);
+ var f=el.querySelector(".fill");f.style.width=Math.min(100,pct)+"%";
+ var cls=(k==="save")?(pct>=tg?"":"warn"):(pct>tg+0.01?(k==="need"?"bad":"warn"):"");f.className="fill "+cls;
+ el.querySelector(".bs").textContent=(mode==="plan"?tg+"%":Math.round(pct)+"% "+t("ofInc")+" · "+t("target")+" "+tg+"%")}
+
+/* ---------- renders ---------- */
+function renderHome(){var r=totals(),left=r.inn-r.out;
+ var ml=monthLabel();$("#mLbl").textContent=ml.charAt(0).toUpperCase()+ml.slice(1);
+ var big=$("#vLeft");tween(big,left,money);big.className="big"+(left<0?" neg":"");
+ tween($("#vIn"),r.inn,money);tween($("#vOut"),r.out,money);
+ ["need","want","save"].forEach(function(k){setBar($("#bars"),k,r[k],r.inn)});
+ var tip=!r.inn&&!r.out?"tipNone":r.inn&&r.need/r.inn>.5?"tipNeed":r.inn&&r.want/r.inn>.3?"tipWant":r.inn&&r.save/r.inn<.2?"tipSave":"tipOk";
+ $("#tip").textContent=t(tip)}
+function renderLog(){var L=monthEntries(),box=$("#list");
+ if(!L.length){box.innerHTML='<small>'+t("lNone")+'</small>';return}
+ box.innerHTML=L.map(function(e){var dd=new Intl.DateTimeFormat(LOC[lang],{day:"2-digit",month:"short"}).format(new Date(e.d+"T12:00:00"));
+  var lab=e.t==="in"?t("lIncome"):t(e.c);
+  return'<div class="item"><div class="d"><b>'+(e.n?esc(e.n):lab)+'</b><small>'+dd+' · '+lab+'</small></div><div class="a '+e.t+'">'+(e.t==="in"?"+":"−")+money(e.a)+'</div><button class="x" data-del="'+e.id+'" aria-label="'+t("del")+'">×</button></div>'}).join("")}
+function renderBud(){var inc=num($("#bInc").value);S.bInc=inc;
+ setBar($("#bBars"),"need",inc*.5,inc,"plan");setBar($("#bBars"),"want",inc*.3,inc,"plan");setBar($("#bBars"),"save",inc*.2,inc,"plan")}
+function renderHour(){var cf=num($("#hCf").value),sd=num($("#hSd").value),hp=num($("#hHp").value),bf=num($("#hBuf").value),hr=num($("#hHrs").value);
+ S.hCf=cf;S.hSd=sd;S.hHp=hp;S.hBuf=bf;S.hHrs=hr;
+ var rate=hp>0?(cf+sd)/hp:0,w=rate*(1+bf/100);
+ tween($("#hRes"),rate,money);$("#hWith").textContent=money(w);$("#hPrice").textContent=money(w*hr)}
+function renderCash(){var st=num($("#cSt").value);S.cSt=st;var bal=st,rows=[],bad=-1,badV=0,max=1;
+ $$("#weeks .wk").forEach(function(row,i){var a=num(row.querySelector(".wi").value),b=num(row.querySelector(".wo").value);S.wk[i]=[a,b];bal+=a-b;rows.push(bal);max=Math.max(max,Math.abs(bal));if(bal<0&&bad<0){bad=i;badV=-bal}});
+ $$("#weeks .wbar").forEach(function(el,i){var v=rows[i]||0;el.querySelector("b").textContent=money(v);var f=el.querySelector("i");f.style.width=Math.min(100,Math.abs(v)/max*100)+"%";f.className=v<0?"neg":""});
+ var m=$("#cMsg");m.className=bad>=0?"warn-box":"tip";m.textContent=bad>=0?t("cBad").replace("{n}",bad+1).replace("{v}",money(badV)):t("cOk");m.style.marginTop="10px"}
+function buildWeeks(){$("#weeks").innerHTML=S.wk.map(function(w,i){return'<div class="wk"><b>'+t("wk")+' '+(i+1)+'</b><input class="wi" inputmode="decimal" autocomplete="off" aria-label="'+t("wIn")+'" placeholder="'+t("wIn")+'" value="'+w[0]+'"><input class="wo" inputmode="decimal" autocomplete="off" aria-label="'+t("wOut")+'" placeholder="'+t("wOut")+'" value="'+w[1]+'"></div><div class="wbar"><div class="kv" style="border:0;padding:0"><small>'+t("cSt").split(" ")[0]+'</small><b></b></div><div class="wb"><i></i></div></div>'}).join("");
+ $$("#weeks input").forEach(function(i){i.addEventListener("input",function(){renderCash();save()})})}
+function renderSep(){var rev=num($("#sRev").value),co=num($("#sCost").value),sa=num($("#sSal").value),tx=num($("#sTax").value);S.sRev=rev;S.sCost=co;S.sSal=sa;S.sTax=tx;
+ var tax=rev*tx/100,keep=rev-tax-co-sa,base=Math.max(rev,tax+co+sa,1),segs=$$("#sStack i"),vals=[tax,co,sa,Math.max(0,keep)];
+ segs.forEach(function(s,i){s.style.width=(vals[i]/base*100)+"%"});
+ $("#sVTax").textContent=money(tax);$("#sVCost").textContent=money(co);$("#sVSal").textContent=money(sa);$("#sVKeep").textContent=money(keep);
+ var m=$("#sMsg");m.className=keep<0?"warn-box":"tip";m.style.marginTop="10px";m.textContent=keep<0?t("sBad").replace("{v}",money(-keep)):t("sOk")}
+function renderGoals(){var box=$("#goals");
+ if(!S.goals.length){box.innerHTML='<p class="note">'+t("gNone")+'</p>';return}
+ box.innerHTML=S.goals.map(function(g){var p=g.tg>0?Math.min(100,g.sv/g.tg*100):0,done=g.sv>=g.tg&&g.tg>0;
+  return'<div class="card goal'+(done?" done pop":"")+'" data-id="'+g.id+'"><div class="gh"><h3 style="margin:0">'+esc(g.n)+'</h3><button class="x" data-gdel="'+g.id+'" aria-label="'+t("del")+'">×</button></div>'
+  +'<div class="bt" style="margin-top:8px"><span>'+money(g.sv)+' / '+money(g.tg)+'</span><b>'+(done?"★ "+t("gDone"):Math.round(p)+"%")+'</b></div>'
+  +'<div class="track"><i class="fill" style="width:0" data-w="'+p+'"></i></div>'
+  +'<div class="add"><input inputmode="decimal" autocomplete="off" placeholder="'+t("gAmt")+'" aria-label="'+t("gAmt")+'"><button class="btn" data-gadd="'+g.id+'">'+t("gPlus")+'</button></div></div>'}).join("");
+ requestAnimationFrame(function(){requestAnimationFrame(function(){$$("#goals .fill").forEach(function(f){f.style.width=f.dataset.w+"%"})})})}
+function suggestNeeds(){var r=totals();return r.need>0?r.need*3:0}
+function renderHint(){var v=suggestNeeds();$("#gHint").textContent=v>0?t("gHint").replace("{v}",money(v)):t("gHint0")}
+
+/* ---------- i18n apply ---------- */
+function apply(){document.documentElement.lang=lang;
+ $$("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+ $$("#lCat option").forEach(function(o){o.textContent=t(o.value)});
+ $$(".langbar button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===lang)});
+ $("#copy").textContent=t("copy");if(!resetArmed)$("#reset").textContent=t("reset");
+ $("#cur").value=cur();var bl="https://seriecodigo.com/codigo-independencia/#"+lang;$("#backTop").href=bl;$("#backBot").href=bl;
+ buildWeeks();renderAll()}
+function renderAll(){renderHome();renderLog();renderBud();renderHour();renderCash();renderSep();renderGoals();renderHint()}
+
+/* ---------- events ---------- */
+$$(".langbar button").forEach(function(b){b.onclick=function(){lang=b.dataset.lang;S.lang=lang;save();apply()}});
+$("#cur").onchange=function(){S.cur=this.value;save();renderAll()};
+$("#mPrev").onclick=function(){shift(-1)};$("#mNext").onclick=function(){shift(1)};
+function shift(n){var p=S.month.split("-"),d=new Date(+p[0],+p[1]-1+n,1);S.month=ym(d);save();renderHome();renderLog();renderHint()}
+$$(".nav button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+function show(v){["home","log","tools","goals"].forEach(function(x){$("#v-"+x).hidden=x!==v});$$(".nav button").forEach(function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.scrollTo(0,0)}
+var kind="in";
+function setKind(k){kind=k;$("#tIn").setAttribute("aria-pressed",k==="in");$("#tOut").setAttribute("aria-pressed",k==="out");$("#catBox").hidden=k==="in"}
+$("#tIn").onclick=function(){setKind("in")};$("#tOut").onclick=function(){setKind("out")};
+$("#lDate").value=today();
+$("#lBtn").onclick=function(){var a=num($("#lAmt").value);if(a<=0){$("#lAmt").focus();return}
+ var d=$("#lDate").value||today();S.entries.push({id:Date.now()+Math.floor(Math.random()*1000),t:kind,c:kind==="out"?$("#lCat").value:"",a:a,d:d,n:$("#lNote").value.trim()});
+ S.month=d.slice(0,7);$("#lAmt").value="";$("#lNote").value="";save();renderHome();renderLog();renderHint();$("#lBtn").classList.add("pop");setTimeout(function(){$("#lBtn").classList.remove("pop")},500)};
+$("#list").onclick=function(e){var id=e.target.getAttribute("data-del");if(!id)return;S.entries=S.entries.filter(function(x){return String(x.id)!==id});save();renderHome();renderLog();renderHint()};
+$$("#ttabs button").forEach(function(b){b.onclick=function(){$$("#ttabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});["bud","hour","cash","sep"].forEach(function(p){$("#p-"+p).hidden=p!==b.dataset.p});var c=$("#p-"+b.dataset.p);c.style.animation="none";c.offsetHeight;c.style.animation="";if(b.dataset.p==="bud")renderBud()}});
+[["bInc",renderBud],["hCf",renderHour],["hSd",renderHour],["hHp",renderHour],["hBuf",renderHour],["hHrs",renderHour],["cSt",renderCash],["sRev",renderSep],["sCost",renderSep],["sSal",renderSep],["sTax",renderSep]].forEach(function(p){$("#"+p[0]).addEventListener("input",function(){p[1]();save()})});
+["bInc","hCf","hSd","hHp","hBuf","hHrs","cSt","sRev","sCost","sSal","sTax"].forEach(function(id){$("#"+id).value=S[id]});
+$("#gBtn").onclick=function(){var n=$("#gName").value.trim(),g=num($("#gTgt").value);if(!n){$("#gName").focus();return}if(g<=0){$("#gTgt").focus();return}
+ S.goals.push({id:Date.now(),n:n,tg:g,sv:0});$("#gName").value="";$("#gTgt").value="";save();renderGoals()};
+$("#gEm").onclick=function(){$("#gName").value=t("gEm");var v=suggestNeeds();if(v>0)$("#gTgt").value=Math.round(v);$("#gTgt").focus()};
+$("#goals").onclick=function(e){var a=e.target.getAttribute("data-gadd"),d=e.target.getAttribute("data-gdel");
+ if(d){S.goals=S.goals.filter(function(g){return String(g.id)!==d});save();renderGoals();return}
+ if(a){var inp=e.target.parentNode.querySelector("input"),v=num(inp.value);if(v<=0){inp.focus();return}
+  S.goals.forEach(function(g){if(String(g.id)===a)g.sv+=v});save();renderGoals()}};
+$("#copy").onclick=function(){var r=totals(),txt=t("sumT").replace("{m}",monthLabel())+"\n"+t("sumIn")+": "+money(r.inn)+"\n"+t("sumOut")+": "+money(r.out)+"\n  "+t("need")+": "+money(r.need)+"\n  "+t("want")+": "+money(r.want)+"\n  "+t("save")+": "+money(r.save)+"\n"+t("sumLeft")+": "+money(r.inn-r.out)+"\n\nO Código da Independência",btn=$("#copy");
+ function ok(){btn.textContent=t("copied");setTimeout(function(){btn.textContent=t("copy")},1800)}
+ function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(ta)}
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}};
+var resetArmed=false,resetTm;
+$("#reset").onclick=function(){var b=this;if(!resetArmed){resetArmed=true;b.textContent=t("resetQ");b.classList.add("danger");resetTm=setTimeout(function(){resetArmed=false;b.textContent=t("reset");b.classList.remove("danger")},4000);return}
+ clearTimeout(resetTm);resetArmed=false;b.classList.remove("danger");var l=S.lang,c=S.cur,d=def();d.lang=l;d.cur=c;S=d;save();["bInc","hCf","hSd","hHp","hBuf","hHrs","cSt","sRev","sCost","sSal","sTax"].forEach(function(id){$("#"+id).value=S[id]});apply()};
+
+lang=detect();apply();
+})();
+</script>
+
+</body></html>

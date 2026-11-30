@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Série Código · Serie Código · Code Series</title>
+<meta name="description" content="Série Código: e-books práticos sobre dinheiro e autonomia, em português, español e English.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#07111f;--bg2:#0b1b30;--card:#0f2440;--line:#1c3556;--fg:#eaf2fb;--mute:#8fa6c0;--teal:#19d3a2;--gold:#f2b84b;--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));min-height:100vh;background-image:radial-gradient(900px 420px at 85% -10%,rgba(25,211,162,.16),transparent 60%),radial-gradient(700px 380px at -10% 10%,rgba(242,184,75,.09),transparent 60%)}
+.wrap{max-width:900px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font:800 20px var(--head);letter-spacing:-.01em}.brand span{color:var(--teal)}
+.lb{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lb button{border:0;background:transparent;color:var(--mute);font:700 12px var(--body);letter-spacing:.08em;padding:7px 11px;border-radius:99px;cursor:pointer}
+.lb button[aria-pressed=true]{background:var(--teal);color:#032a21}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font:800 clamp(34px,8vw,60px)/1.05 var(--head);letter-spacing:-.02em;margin:34px 0 14px;text-wrap:balance}
+.lead{color:var(--mute);max-width:560px;margin:0 0 30px}
+.book{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;animation:in .6s ease both}
+.book img{width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:block}
+.book h2{font:800 clamp(22px,5vw,30px)/1.15 var(--head);margin:0 0 8px}
+.book p{margin:0 0 18px;color:var(--mute)}
+.btn{display:inline-block;background:var(--teal);color:#032a21;font:800 16px var(--body);padding:14px 22px;border-radius:14px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.soon{margin:22px 0 0;padding:18px;border:1px dashed var(--line);border-radius:20px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;padding:34px 0 28px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:520px){.book{grid-template-columns:1fr}.book img{max-width:200px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<div class="top"><div class="brand">Série <span>Código</span></div>
+<div class="lb" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button></div></div>
+<h1 id="h"></h1><p class="lead" id="lead"></p>
+<article class="book"><img id="cov" width="200" height="300" alt="">
+<div><h2 id="bt"></h2><p id="bp"></p><a class="btn" id="bb" href="codigo-independencia/"></a></div></article>
+<p class="soon" id="soon"></p>
+<footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var T={
+es:{h:"Libros prácticos para ganar autonomía con tu dinero.",lead:"Una serie de e-books cortos, con herramientas que usas desde el primer día. En tres idiomas.",bt:"El Código de la Independencia",bp:"De cero a la autonomía: tu dinero, tu hora y tu mes, explicados paso a paso, con hoja de cálculo incluida.",bb:"Ver el libro",soon:"Más libros de la serie, muy pronto.",foot:"Ejemplos ilustrativos, no es asesoramiento financiero.",alt:"Portada de El Código de la Independencia"},
+pt:{h:"Livros práticos para ganhares autonomia com o teu dinheiro.",lead:"Uma série de e-books curtos, com ferramentas que usas desde o primeiro dia. Em três línguas.",bt:"O Código da Independência",bp:"Do zero à autonomia: o teu dinheiro, a tua hora e o teu mês, explicados passo a passo, com folha de cálculo incluída.",bb:"Ver o livro",soon:"Mais livros da série, em breve.",foot:"Exemplos ilustrativos, não é aconselhamento financeiro.",alt:"Capa de O Código da Independência"},
+en:{h:"Practical books to gain autonomy with your money.",lead:"A series of short e-books with tools you use from day one. In three languages.",bt:"The Independence Code",bp:"From zero to autonomy: your money, your hour and your month, explained step by step, spreadsheet included.",bb:"See the book",soon:"More books in the series, coming soon.",foot:"Illustrative examples, not financial advice.",alt:"Cover of The Independence Code"}};
+var $=function(s){return document.querySelector(s)},lang="es";
+function det(){var h=(location.hash||"").replace("#","").toLowerCase();if(T[h])return h;
+ try{var s=localStorage.getItem("sc_lang");if(T[s])return s}catch(e){}
+ var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"es"];
+ for(var i=0;i<l.length;i++){var c=String(l[i]).slice(0,2).toLowerCase();if(T[c])return c}return"es"}
+function ap(){var t=T[lang];document.documentElement.lang=lang;$("#h").textContent=t.h;$("#lead").textContent=t.lead;$("#bt").textContent=t.bt;$("#bp").textContent=t.bp;$("#bb").textContent=t.bb;$("#soon").textContent=t.soon;$("#foot").textContent="© Série Código · "+t.foot;
+ $("#cov").src="assets/cover_"+lang+".jpg";$("#cov").alt=t.alt;$("#bb").href="codigo-independencia/#"+lang;
+ [].forEach.call(document.querySelectorAll(".lb button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)})}
+[].forEach.call(document.querySelectorAll(".lb button"),function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem("sc_lang",lang)}catch(e){}ap()}});
+lang=det();ap()})();
+</script></body></html>
