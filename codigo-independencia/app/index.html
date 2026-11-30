@@ -183,6 +183,11 @@ table.mx{width:100%;border-collapse:collapse;font-size:14px}table.mx th,table.mx
   <div class="card"><h3 data-t="plH"></h3><div id="plan"></div></div>
   <div class="card"><h3 data-t="fmH"></h3><div id="fml"></div></div>
   <div class="card"><h3 data-t="glH"></h3><div class="f"><input id="glQ" type="search" autocomplete="off"></div><div id="gl"></div></div>
+  <div class="card"><h3 data-t="bkpH"></h3><p class="note" style="margin-top:0" data-t="bkpP"></p>
+    <div class="row"><button class="btn" id="bkCopy" data-t="bkCopy"></button><button class="btn ghost" id="bkFile" data-t="bkFile"></button></div>
+    <small id="bkLast" style="display:block;margin-top:8px"></small>
+    <div class="f" style="margin-top:14px"><label for="bkTxt" data-t="bkPaste"></label><textarea id="bkTxt" spellcheck="false" autocomplete="off"></textarea></div>
+    <div class="row" style="margin-top:0"><button class="btn ghost" id="bkRest" data-t="bkRest"></button><label class="btn ghost" for="bkIn" style="cursor:pointer" data-t="bkLoad"></label><input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden></div></div>
   <div class="card"><h3 data-t="bkH"></h3><div class="row" style="margin-top:0"><a class="btn" id="bkBook" href="#" target="_blank" rel="noopener" data-t="backBook"></a><a class="btn ghost" id="bkAll" href="#" target="_blank" rel="noopener" data-t="allBooks"></a></div></div>
   <p class="note" data-t="priv"></p><p class="note" data-t="disc"></p>
   <div class="row"><button class="btn ghost" id="reset"></button></div>
@@ -267,6 +272,9 @@ tNeed:["As necessidades passam dos 50%. Vê o que é fixo e o que se pode renego
 tWant:["Os desejos passam dos 30%. Escolhe um para cortar este mês.","Los deseos pasan del 30%. Elige uno para recortar este mes.","Wants are above 30%. Pick one to trim this month."],
 tSave:["A poupança está abaixo dos 20%. Começa por subir 1 ou 2 pontos.","El ahorro está por debajo del 20%. Empieza subiendo 1 o 2 puntos.","Savings are below 20%. Start by raising it 1 or 2 points."],
 tOk:["Equilibrado face ao 50/30/20. Mantém o ritmo!","Equilibrado frente al 50/30/20. ¡Mantén el ritmo!","Balanced against 50/30/20. Keep the pace!"],
+bkpH:["Cópia de segurança","Copia de seguridad","Backup"],bkpP:["Mudaste de telemóvel ou vais limpar o navegador? Guarda uma cópia dos teus dados e restaura-a no novo dispositivo.","¿Cambias de teléfono o vas a limpiar el navegador? Guarda una copia de tus datos y restáurala en el nuevo dispositivo.","Switching phones or clearing your browser? Save a copy of your data and restore it on the new device."],
+bkCopy:["Copiar código","Copiar código","Copy code"],bkFile:["Guardar ficheiro","Guardar archivo","Save file"],bkPaste:["Colar o código aqui para restaurar","Pega aquí el código para restaurar","Paste the code here to restore"],bkRest:["Restaurar","Restaurar","Restore"],bkLoad:["Abrir ficheiro","Abrir archivo","Open file"],
+bkOk:["Dados restaurados","Datos restaurados","Data restored"],bkBad:["Código inválido","Código no válido","Invalid code"],bkCop:["Código copiado. Guarda-o num sítio seguro.","Código copiado. Guárdalo en un lugar seguro.","Code copied. Keep it somewhere safe."],bkNever:["Ainda sem cópia","Aún sin copia","No backup yet"],bkLastT:["Última cópia: ","Última copia: ","Last backup: "],bkRem:["💾 Faz uma cópia de segurança dos teus dados","💾 Haz una copia de seguridad de tus datos","💾 Back up your data"],
 fdM:["Mês","Mes","Month"],sum:["Resumo","Resumen","Summary"],mod:["Módulo","Módulo","Module"]
 };
 var MODL=[A0("Base","Base","Foundations"),A0("Organizar","Organizar","Organise"),A0("O teu negócio","Tu negocio","Your business"),A0("Crescer","Crecer","Grow")];
@@ -318,6 +326,7 @@ function goalsDone(){return S.goals.filter(function(g){return g.tgt>0&&g.saved>=
 function xp(){return doneN()*100+Math.min(S.log.length,20)*5+goalsDone()*50}
 function lvl(){var x=xp(),i=0;TH.forEach(function(v,j){if(x>=v)i=j});return i}
 function streak(){var n=0,d=new Date();while(S.days.indexOf(iso(d))>-1){n++;d.setDate(d.getDate()-1)}return n}
+function bkDue(){if(S.log.length<5&&doneN()<3)return false;if(!S.bk)return true;return (new Date(today())-new Date(S.bk))/864e5>=30}
 function recCh(){var p=PATH[S.persona||"a"],i;for(i=0;i<p.length;i++)if(!S.done[p[i]])return p[i];for(i=1;i<=11;i++)if(!S.done[i])return i;return 0}
 function ms(m){var r={in:0,need:0,want:0,save:0};S.log.forEach(function(e){if(e.date.slice(0,7)!==m)return;if(e.t==="in")r.in+=e.amt;else r[e.cat||"need"]+=e.amt});r.out=r.need+r.want+r.save;return r}
 var FX={"€":1,"$":1,"R$":6,"Kz":1000,"MT":70},MON=/^(c1inc|a[123]|p[12]|c3inc|ess|sv|ms|c5inc|bf|bp|bv|bg|hf|hr|mc|mp|o8|i8\d|x8\d|rv9|cg9|nt9|gn9|iv9|cl9|sl9|su9|pu9|fa)$/;
@@ -453,7 +462,7 @@ function checkBadges(){var e=earned(),n=false;BD.forEach(function(b){if(e[b[0]]&
 /* ---------- renders ---------- */
 function renderHome(){
  var p=S.persona||"a",i=lvl(),x=xp(),nx=TH[i+1],pct=nx?Math.min(100,(x-TH[i])/(nx-TH[i])*100):100,rc=recCh();
- $("#hero").innerHTML='<img class="av" id="avBtn" data-act="pick" src="'+FC(S.lang+"_"+p)+'" alt="'+NAME[p][L()]+'"><div class="tx"><small>'+ROLE[p][L()]+"</small><h2>"+NAME[p][L()]+'</h2><div class="lvl"><span class="chip">★ '+LV[i][L()]+'</span><div class="xpbar"><i style="--w:0%"></i></div></div><small>'+x+" XP"+(nx?" / "+nx:"")+" · "+doneN()+"/11 "+t("chapDone")+'</small><div class="row" style="margin-top:12px;align-items:center">'+(rc?'<button class="btn" data-act="open" data-n="'+rc+'">'+t("continueTo")+" · "+t("chap")+" "+rc+"</button>":"")+'<span class="chip">🔥 '+streak()+" "+(streak()===1?t("streak1"):t("streak"))+"</span></div></div>";
+ $("#hero").innerHTML='<img class="av" id="avBtn" data-act="pick" src="'+FC(S.lang+"_"+p)+'" alt="'+NAME[p][L()]+'"><div class="tx"><small>'+ROLE[p][L()]+"</small><h2>"+NAME[p][L()]+'</h2><div class="lvl"><span class="chip">★ '+LV[i][L()]+'</span><div class="xpbar"><i style="--w:0%"></i></div></div><small>'+x+" XP"+(nx?" / "+nx:"")+" · "+doneN()+"/11 "+t("chapDone")+'</small><div class="row" style="margin-top:12px;align-items:center">'+(rc?'<button class="btn" data-act="open" data-n="'+rc+'">'+t("continueTo")+" · "+t("chap")+" "+rc+"</button>":"")+'<span class="chip">🔥 '+streak()+" "+(streak()===1?t("streak1"):t("streak"))+"</span></div>"+(bkDue()?'<small data-v="more" style="display:block;margin-top:10px;color:var(--gold);cursor:pointer">'+t("bkRem")+" →</small>":"")+"</div>";
  var h='<i class="prog" id="prog"></i>',lm=0,pa=PATH[p];
  CH.forEach(function(c,k){var n=k+1,d=S.done[n];if(c.m!==lm){lm=c.m;h+='<div class="mod">'+t("mod")+" "+c.m+" · "+MODL[c.m-1][L()]+"</div>"}
   h+='<button class="node'+(d?" done":"")+(n===rc?" rec":"")+'" data-act="open" data-n="'+n+'" style="--i:'+k+'"><span class="dot">'+(d?"✓":n)+'</span><span style="min-width:0"><b>'+c.ti[L()]+"</b><small>"+c.tool[L()]+"</small></span>"+(!d&&pa.indexOf(n)>-1?'<span class="tag">'+t("rec")+"</span>":"")+"</button>"});
@@ -478,7 +487,7 @@ function renderGoals(){
 function renderMore(){
  $("#plan").innerHTML=PLAN.map(function(g){return '<h3 style="font-size:15px;color:var(--gold);margin:12px 0 2px">'+g[0][L()]+"</h3>"+g[1].map(function(i){return '<label class="chk'+(S.plan[i[0]]?" on":"")+'"><input type="checkbox" data-pl="'+i[0]+'"'+(S.plan[i[0]]?" checked":"")+"><span>"+i[1][L()]+"</span></label>"}).join("")}).join("");
  $("#fml").innerHTML=FM.map(function(f){var a=typeof f[0]==="string"?f[0]:f[0][L()];return '<div class="kv"><span><b>'+a+'</b></span><span style="text-align:right">'+f[1][L()]+"</span></div>"}).join("");
- renderGl()}
+ $("#bkLast").textContent=S.bk?t("bkLastT")+S.bk:t("bkNever");renderGl()}
 function renderGl(){var q=($("#glQ").value||"").toLowerCase();$("#gl").innerHTML=GL.filter(function(g){var n=typeof g[0]==="string"?g[0]:g[0][L()];return !q||(n+" "+g[1][L()]).toLowerCase().indexOf(q)>-1}).map(function(g){var n=typeof g[0]==="string"?g[0]:g[0][L()];return '<div class="kv" style="display:block"><b>'+n+'</b><br><small style="font-size:14px">'+g[1][L()]+"</small></div>"}).join("")}
 
 /* ---------- sheet ---------- */
@@ -542,6 +551,12 @@ $("#glQ").addEventListener("input",renderGl);
 $("#reset").addEventListener("click",function(){var b=$("#reset");if(!resetT){b.textContent=t("resetQ");resetT=setTimeout(function(){resetT=0;b.textContent=t("reset")},4000);return}clearTimeout(resetT);resetT=0;var l=S.lang,c=S.cur,cs=S.curSet;S=DEF();S.lang=l;S.cur=c;S.curSet=cs;S.days=[today()];try{localStorage.removeItem(KEY)}catch(x){}save();toast(t("resetOk"));$("#pick").hidden=false;applyLang()});
 
 document.addEventListener("input",function(e){var x=e.target;if(x.tagName!=="INPUT"||x.getAttribute("inputmode")!=="decimal")return;var v=x.value.replace(/[^0-9.,]/g,""),i=v.search(/[.,]/);if(i>-1)v=v.slice(0,i+1)+v.slice(i+1).replace(/[.,]/g,"");if(v!==x.value)x.value=v},true);
+function bkStr(){S.bk=today();save();$("#bkLast").textContent=t("bkLastT")+S.bk;return JSON.stringify({app:"ecdi",v:2,data:S})}
+function bkRestore(txt){try{var o=JSON.parse(String(txt).trim());if(!o||o.app!=="ecdi"||!o.data||typeof o.data!=="object")throw 0;var n=DEF();for(var k in o.data)n[k]=o.data[k];if(!Array.isArray(n.log)||!Array.isArray(n.goals)||typeof n.done!=="object")throw 0;S=n;if(!S.curSet)S.cur=detectCur();save();$("#bkTxt").value="";$("#pick").hidden=!!S.persona;applyLang();show("home");toast(t("bkOk"))}catch(e){toast(t("bkBad"))}}
+$("#bkCopy").addEventListener("click",function(){var x=bkStr();try{navigator.clipboard.writeText(x).then(function(){toast(t("bkCop"))},function(){$("#bkTxt").value=x;$("#bkTxt").select();toast(t("bkCop"))})}catch(e){$("#bkTxt").value=x;$("#bkTxt").select()}});
+$("#bkFile").addEventListener("click",function(){var x=bkStr();try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([x],{type:"application/json"}));a.download="painel-independencia-"+today()+".json";document.body.appendChild(a);a.click();a.remove()}catch(e){}$("#bkTxt").value=x;toast(t("bkCop"))});
+$("#bkRest").addEventListener("click",function(){bkRestore($("#bkTxt").value)});
+$("#bkIn").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){bkRestore(r.result)};r.readAsText(f);e.target.value=""});
 /* ---------- init ---------- */
 load();
 if(!S.lang){var h=(location.hash||"").replace("#",""),n=(navigator.language||"pt").slice(0,2);S.lang=LI[h]!=null?h:LI[n]!=null?n:"pt"}
