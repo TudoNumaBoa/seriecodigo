@@ -165,12 +165,15 @@ footer{padding:30px 0 10px;font-size:13px;color:var(--mute);text-align:center}
   .rv.pre{opacity:1;transform:none}
 }
 
+.homebk{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:30;display:inline-flex;align-items:center;gap:6px;background:rgba(8,21,40,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--fg);text-decoration:none;font:700 13px var(--body)}
+.homebk:hover{border-color:var(--teal)}.homebk:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:380px){.homebk span.t{display:none}}
 .langbar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:30;display:flex;gap:2px;background:rgba(8,21,40,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:4px}
 .langbar button{border:0;background:transparent;color:var(--mute);font:700 13px var(--body);letter-spacing:.08em;padding:7px 12px;border-radius:99px;cursor:pointer}
 .langbar button[aria-pressed=true]{background:var(--teal);color:#032a21}
 .langbar button:focus-visible,.snd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .snd{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(7,17,31,.78);color:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font:600 13px var(--body);cursor:pointer}
-.hero-snd{right:auto;bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));z-index:31;padding:9px 14px;font-size:14px}
+.hero-snd{left:auto;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:31;padding:9px 14px;font-size:14px}
 .hero-bg video.on.loud{opacity:.62}
 .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
 .mini figure{margin:0;min-width:0}
@@ -179,6 +182,7 @@ footer{padding:30px 0 10px;font-size:13px;color:var(--mute);text-align:center}
 @media(min-width:760px){.mini{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head><body>
+<a class="homebk" id="homeBk" href="../"><span aria-hidden="true">←</span><span class="t" id="homeBkT">Série Código</span></a>
 <div class="langbar" role="group" aria-label="Idioma / Língua / Language">
   <button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button><button data-lang="en" aria-pressed="false">EN</button>
 </div>
@@ -573,4 +577,9 @@ footer{padding:30px 0 10px;font-size:13px;color:var(--mute);text-align:center}
 })();
 </script>
 
+<script>
+(function(){var L={es:"Todos los libros",pt:"Todos os livros",en:"All books"};
+function up(){var l=document.documentElement.lang;if(!L[l])l="es";document.getElementById("homeBkT").textContent=L[l];document.getElementById("homeBk").href="../#"+l}
+up();new MutationObserver(up).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();
+</script>
 </body></html>
